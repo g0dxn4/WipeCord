@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.github
+.husky
+*.md
+!README.md
+packages/desktop
+.wipecord
+coverage
+.nyc_output
+*.log

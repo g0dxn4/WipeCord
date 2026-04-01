@@ -1,0 +1,17 @@
+services:
+  web:
+    build:
+      context: .
+      target: web
+    ports:
+      - '8080:80'
+    restart: unless-stopped
+
+  cli:
+    build:
+      context: .
+      target: cli
+    # Override entrypoint for interactive use:
+    #   docker compose run cli wipe --help
+    stdin_open: true
+    tty: true

@@ -1,0 +1,28 @@
+node_modules/
+dist/
+build/
+.turbo/
+
+*.tsbuildinfo
+*.js.map
+*.d.ts.map
+
+.env
+.env.*
+!.env.example
+
+.DS_Store
+Thumbs.db
+
+*.log
+logs/
+
+coverage/
+.nyc_output/
+
+# Electron
+out/
+packages/desktop/dist/
+
+# WipeCord user data (never commit tokens)
+.wipecord/

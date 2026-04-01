@@ -1,0 +1,74 @@
+appId: com.wipecord.app
+productName: WipeCord
+copyright: Copyright © 2024 WipeCord Contributors
+
+directories:
+  output: dist
+  buildResources: build
+
+files:
+  - dist/**/*
+  - '!node_modules/**/*'
+
+extraResources:
+  - from: ../web/dist
+    to: web
+    filter:
+      - '**/*'
+
+mac:
+  category: public.app-category.utilities
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+  darkModeSupport: true
+  hardenedRuntime: true
+  gatekeeperAssess: false
+
+dmg:
+  artifactName: WipeCord-${version}-${os}-${arch}.${ext}
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+        - arm64
+    - target: portable
+      arch:
+        - x64
+  artifactName: WipeCord-${version}-${os}-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+        - arm64
+    - target: deb
+      arch:
+        - x64
+        - arm64
+    - target: rpm
+      arch:
+        - x64
+  category: Utility
+  artifactName: WipeCord-${version}-${os}-${arch}.${ext}
+
+appImage:
+  artifactName: WipeCord-${version}-${os}-${arch}.${ext}
+
+publish:
+  provider: github
+  releaseType: release

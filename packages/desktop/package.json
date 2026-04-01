@@ -1,0 +1,27 @@
+{
+  "name": "@wipecord/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WipeCord desktop app (Electron)",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/main.js",
+  "scripts": {
+    "dev": "NODE_ENV=development electron .",
+    "build": "tsc",
+    "build:desktop": "tsc && electron-builder --config electron-builder.yml",
+    "build:linux": "tsc && electron-builder --linux --config electron-builder.yml",
+    "build:mac": "tsc && electron-builder --mac --config electron-builder.yml",
+    "build:win": "tsc && electron-builder --win --config electron-builder.yml",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@wipecord/core": "workspace:*",
+    "electron": "^35.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "electron-builder": "^25.0.0",
+    "typescript": "^5.8.0"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "wipecord",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Delete your Discord messages. Exercise your right to data erasure.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r build",
+    "build:core": "pnpm --filter @wipecord/core build",
+    "build:cli": "pnpm --filter @wipecord/cli build",
+    "build:web": "pnpm --filter @wipecord/web build",
+    "build:desktop": "pnpm --filter @wipecord/desktop build",
+    "dev:cli": "pnpm --filter @wipecord/cli dev",
+    "dev:web": "pnpm --filter @wipecord/web dev",
+    "dev:desktop": "pnpm --filter @wipecord/desktop dev",
+    "test": "pnpm -r test",
+    "test:core": "pnpm --filter @wipecord/core test",
+    "test:web": "pnpm --filter @wipecord/web test",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm -r typecheck",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^16.0.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
+    "prettier": "^3.4.0",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "packageManager": "pnpm@10.6.0",
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml,css}": [
+      "prettier --write"
+    ]
+  }
+}
